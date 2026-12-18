@@ -8,7 +8,12 @@
 <nav aria-label="Principal"><ul><li><a class="ul" href="../">Inicio</a></li><li><a class="ul" href="../blog/">Blog</a></li><li><a class="ul" href="../sobre-mi/">Sobre mí</a></li><li><a class="ul" href="../contacto/" aria-current="page">Contacto</a></li></ul></nav></div></header>
 <main id="contenido"><div class="page"><div class="wrap grid"><p class="mono kick">Contacto</p><h1>Escríbeme.</h1>
 <p class="lead">Cualquier duda o sugerencia que tengas será bienvenida. Respondo por donde te resulte más cómodo.</p>
-<!-- TODO: añadir correo de contacto cuando se confirme cuál publicar -->
+<form class="contact" style="grid-column:4/13" novalidate><input type="hidden" name="access_key" value="a2662070-5036-461c-9d1e-2ed8046f88d2"><input type="hidden" name="subject" value="Mensaje desde JuanluLab"><input type="hidden" name="from_name" value="Web JuanluLab"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+<label><span class="mono">Nombre</span><input name="name" type="text" autocomplete="name" required></label>
+<label><span class="mono">Correo</span><input name="email" type="email" autocomplete="email" required></label>
+<label><span class="mono">Mensaje</span><textarea name="message" rows="6" required></textarea></label>
+<div class="cact"><button type="submit">Enviar mensaje →</button><p class="cmsg" role="status"></p></div>
+<p class="cnote mono">Solo uso tus datos para responderte.</p></form>
 <ul class="chan"><li><a href="https://www.linkedin.com/in/juanluismartintoro" rel="noopener">LinkedIn<span>Mensaje directo →</span></a></li><li><a href="https://x.com/JLMartinToro" rel="noopener">X · @JLMartinToro<span>Mensaje directo →</span></a></li></ul></div></div>
 <section id="boletin" style="padding-top:0"><div class="wrap grid"><div class="sec-h"><p class="mono">Aviso por correo</p><h2>Prefiero que me lo cuentes cuando haya algo nuevo</h2></div><div class="news"><p>Una o dos veces al mes: un método, una hoja nueva o un dato útil.</p><div><!-- TODO: conectar a un servicio gratuito de correo (action + name del campo) -->
 <form class="sub" novalidate><label for="em2" class="mono" style="position:absolute;left:-999px">Correo electrónico</label><input id="em2" type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required><button type="submit">Suscribirme →</button></form><p class="note" role="status"></p></div></div></div></section></main>
