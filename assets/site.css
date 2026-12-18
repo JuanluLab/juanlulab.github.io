@@ -3,7 +3,7 @@
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/Inter-Medium.otf) format("opentype")}
 @font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/Inter-Bold.otf) format("opentype")}
 :root{--serif:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--mono:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
-body.dark{--paper:#121311;--ink:#ECEBE5;--mute:#9b9b92;--rule:#2b2d29;--accent:#3FBF7F;--onink:#121311;--ph:#6f6f68;--dash:var(--dash)}
+body.dark{--paper:#121311;--ink:#ECEBE5;--mute:#9b9b92;--rule:#2b2d29;--accent:#3FBF7F;--onink:#121311;--ph:#6f6f68;--dash:#4A4D47}
 body.light{--paper:#F4F4F0;--ink:#141414;--mute:#5d5d57;--rule:#D1D1D1;--accent:#0B6B3A;--onink:#F4F4F0;--ph:#8a8a84;--dash:#bdbdb6}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -147,6 +147,7 @@ a.dl:hover{background:var(--accent)}
 .subbox{grid-column:4/11;border:1px solid var(--rule);padding:28px;margin-top:48px}
 .subbox h2{font-weight:500;font-size:22px;letter-spacing:-.02em;margin-bottom:8px}.subbox p{color:var(--mute);font-size:16px;margin-bottom:18px}
 .nb li:last-child{border-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 12px}.chips button{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);letter-spacing:.04em;color:var(--ink);background:transparent;border:1px solid var(--rule);padding:9px 14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}.chips button:hover{border-color:var(--ink)}.chips button[aria-pressed=true]{background:var(--ink);color:var(--onink);border-color:var(--ink)}.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}
 .year{grid-column:1/4;font:500 12px var(--mono);letter-spacing:.08em;color:var(--mute);padding:20px 0}
 .arch{display:contents}.arch .list{grid-column:4/13}
 .yr-row{display:contents}
@@ -155,7 +156,11 @@ a.dl:hover{background:var(--accent)}
 .pfoto{grid-column:1/4;margin:0;align-self:start}
 .facts2{grid-column:4/13;margin-top:44px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
 .facts2 div{border-top:1px solid var(--rule);padding:16px 0 22px}.facts2 dt{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}.facts2 dd{font-size:17px;font-weight:500;line-height:1.35;letter-spacing:-.01em}
+.photo img,.pfoto img{display:block;width:100%;height:auto}
+.photo img{border:1px solid var(--rule)}
+.wide{grid-column:4/13;margin-top:44px}.wide img{display:block;width:100%;height:auto;border:1px solid var(--rule)}.wide figcaption{margin-top:10px}
+@media (max-width:860px){.wide{grid-column:1/-1}}
 .chan{grid-column:4/11;list-style:none;margin-top:36px}.chan li{border-top:1px solid var(--rule)}.chan li:last-child{border-bottom:1px solid var(--rule)}
 .chan a{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;font-size:20px;font-weight:500;letter-spacing:-.015em;transition:color .12s}.chan a:hover{color:var(--accent)}.chan span{font:400 12.5px var(--mono);color:var(--mute);letter-spacing:.04em}
 .quote{grid-column:4/12;margin-top:56px;padding-top:28px;border-top:1px solid var(--rule);font-size:22px;line-height:1.4;letter-spacing:-.015em;color:var(--mute)}
-@media (max-width:860px){.page{padding:44px 0 56px}.page h1,.page .kick,.lead,.prose,.meta-line,.pn,.subbox,.facts2,.chan,.quote,.pfoto{grid-column:1/-1}.page .kick{padding-top:0;margin-bottom:10px}.lead{font-size:19px}.prose{font-size:17px}.facts2{grid-template-columns:1fr}.pfoto{max-width:240px;margin-bottom:28px}.pn{grid-template-columns:1fr}.pn .r{text-align:left}.year{grid-column:1/-1;padding:24px 0 0}.arch .list{grid-column:1/-1}}
+@media (max-width:860px){.page{padding:44px 0 56px}.page h1,.page .kick,.lead,.prose,.meta-line,.pn,.subbox,.facts2,.chan,.quote,.pfoto{grid-column:1/-1}.page .kick{padding-top:0;margin-bottom:10px}.lead{font-size:19px}.prose{font-size:17px}.facts2{grid-template-columns:1fr}.pfoto{max-width:240px;margin-bottom:28px}.pn{grid-template-columns:1fr}.pn .r{text-align:left}.year{grid-column:1/-1;padding:24px 0 0}.chips{grid-column:1/-1!important}.arch .list{grid-column:1/-1}}
