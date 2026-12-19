@@ -170,4 +170,6 @@ a.dl:hover{background:var(--accent)}
 .quote{grid-column:4/12;margin-top:56px;padding-top:28px;border-top:1px solid var(--rule);font-size:22px;line-height:1.4;letter-spacing:-.015em;color:var(--mute)}
 @media (max-width:860px){.page{padding:44px 0 56px}.page h1,.page .kick,.lead,.prose,.meta-line,.pn,.subbox,.facts2,.chan,.quote,.pfoto{grid-column:1/-1}.page .kick{padding-top:0;margin-bottom:10px}.lead{font-size:19px}.prose{font-size:17px}.facts2{grid-template-columns:1fr}.pfoto{max-width:240px;margin-bottom:28px}.pn{grid-template-columns:1fr}.pn .r{text-align:left}.year{grid-column:1/-1;padding:24px 0 0}.chips{grid-column:1/-1!important}.arch .list{grid-column:1/-1}.aboutgrid>*{grid-row:auto!important;grid-column:1/-1!important}.aboutgrid .pfoto{max-width:240px}}
 
+.news,.news>*,.subbox>*{min-width:0;max-width:100%}.sub{width:100%}.sub input{min-width:0;flex:1}.sub button{white-space:nowrap;flex:none}
+.legal{font-size:12px;line-height:1.5;color:var(--mute);margin:10px 0 0;max-width:46ch}
 .brand{font-size:20px;gap:12px}.brand img{width:44px;height:44px}header .wrap{padding-top:16px;padding-bottom:16px}
