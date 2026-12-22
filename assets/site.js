@@ -3,7 +3,7 @@ if(!i.value||!/^\S+@\S+\.\S+$/.test(i.value)){n.textContent='Escribe un correo v
 var b=f.querySelector('button');b.disabled=true;n.textContent='Enviando…';var fd=new FormData(f);
 function ok(){n.textContent='¡Listo! Revisa tu correo y confirma la suscripción.';f.reset();b.disabled=false;}
 function ko(){n.textContent='No se ha podido enviar. Inténtalo de nuevo o escríbeme desde Contacto.';b.disabled=false;}
-fetch(f.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){if(r.ok){ok();}else{ko();}}).catch(function(){fetch(f.action,{method:'POST',body:fd,mode:'no-cors'}).then(ok).catch(ko);});});});
+fetch(f.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok){ko();return;}return r.json().then(function(d){if(d&&d.success===false){ko();}else{ok();}},ok);}).catch(function(){fetch(f.action,{method:'POST',body:fd,mode:'no-cors'}).then(ok).catch(ko);});});});
 document.querySelectorAll('form.contact').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var n=f.querySelector('.cmsg'),b=f.querySelector('button'),k=f.querySelector('[name=access_key]').value;
 if(!f.checkValidity()){f.reportValidity();return;}
 if(k==="PENDIENTE"){n.textContent='Formulario pendiente de activar.';return;}
