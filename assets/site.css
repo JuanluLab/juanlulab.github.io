@@ -191,7 +191,7 @@ a.dl:hover{background:var(--accent)}
 .lab .top{position:relative;min-height:min(760px,92vh);display:flex;align-items:center;padding:120px 0 72px;background:linear-gradient(90deg,#26332dF0 0%,#26332dB8 34%,#26332d00 66%),linear-gradient(#26332dB0,#26332d00 22%),linear-gradient(#33403a00 72%,#33403a),url(img/laboratorio.jpg) 62% 30%/cover}
 .lab .top .wrap{width:100%}.lab .top .meta{display:none}
 .lab .top h1{grid-column:1/7;grid-row:auto;font-size:clamp(38px,4.7vw,62px)}.lab .top .side{grid-column:1/6;grid-row:auto;margin-top:22px;font-size:18px}.lab .top .go{grid-column:1/9;grid-row:auto;margin-top:34px}.lab .top .proof{grid-column:1/9;grid-row:auto}
-@media(max-width:860px){.lab .top{align-items:flex-start;min-height:930px;padding:150px 0 40px;background:linear-gradient(#26332d 0%,#26332d 60%,#26332d00 69%),linear-gradient(#33403a00 88%,#33403a),url(img/laboratorio-movil.jpg) 50% 100%/100% auto no-repeat,#26332d}.lab .top h1,.lab .top .side,.lab .top .go{grid-column:1/-1}}
+@media(max-width:860px){.lab .top{align-items:flex-start;min-height:0;padding:146px 0 56px;background:linear-gradient(100deg,#26332dD9 0%,#26332dB3 50%,#26332d40 100%),linear-gradient(#26332dCC 0,#26332d00 110px),linear-gradient(#33403a00 86%,#33403a),url(img/laboratorio-movil-2.jpg) 50% 0/cover no-repeat #26332d}.lab .top h1,.lab .top .side,.lab .top .go{grid-column:1/-1}}
 
 /* mi foto, justo debajo de la portada */
 .yo{padding:72px 0;border-bottom:1px solid var(--rule)}
