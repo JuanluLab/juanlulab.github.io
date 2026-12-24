@@ -4,3 +4,10 @@ Para publicar el regalo N desde `main`:
 1. `git checkout borradores-regalos -- blog/<slug> assets/posts/regalo-NN-*`
 2. Añadir la tarjeta en blog/index.html, la entrada en feed.xml y la URL en sitemap.xml.
 3. Encender su automatización en MailerLite, commit y push.
+
+## Regalo 1 (retirado de la web el 24-12-2026; sale el 8-2-2027 a las 13:00, antes de X 13:15 y LinkedIn 13:30)
+
+El post está en `blog/estadistica-de-resultados-excel-gratis` de esta rama, con fecha 8-2-2027. Para volver a ponerlo en `main`:
+1. `git checkout borradores-regalos -- blog/estadistica-de-resultados-excel-gratis`
+2. Recuperar las tarjetas y enlaces deshaciendo el commit "Retirar Estadística de resultados hasta el 8 de febrero" (`git show` de ese commit), con fecha 8-2-2027 y como entrada más reciente.
+3. Revisar la navegación Anterior/Siguiente del post y comprobar que la automatización del regalo 1 sigue encendida.
