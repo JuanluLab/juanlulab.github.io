@@ -185,3 +185,19 @@ a.dl:hover{background:var(--accent)}
 @media(max-width:900px){.tool3{grid-template-columns:1fr}.proof{grid-column:1/-1}}
 .getbox{scroll-margin-top:90px;border:1px solid var(--rule);padding:22px 24px;margin:28px 0 18px;max-width:600px}.getbox p{margin:0 0 10px}.getbox .gt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}.getbox .gfree{font-size:14px;opacity:.75;margin:12px 0 0}.share,.rel{grid-column:4/11}@media(max-width:900px){.share,.rel{grid-column:1/-1}}.share{display:flex;gap:18px;align-items:center;margin:28px 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}.share a{text-decoration:underline;text-underline-offset:3px}.rel{margin:36px 0 8px}.rel h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin:0 0 10px;font-weight:500}.rel ul{list-style:none;margin:0;padding:0}.rel li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(0,0,0,.12)}.rel li:last-child{border-bottom:1px solid rgba(0,0,0,.12)}.rel li span{font-size:11px;opacity:.6;white-space:nowrap}
 .next,.tool3 article.next{border:1px dashed var(--accent)}.tool3 article.next{display:flex;align-items:center;grid-column:span 2}@media(max-width:860px){.tool3 article.next{grid-column:auto}}.next .tb2 .dl{margin:18px 0 0;color:var(--onink)}.next form{margin-top:8px;max-width:520px}.next .legal{margin-top:10px}
+
+/* portada: laboratorio en el campo */
+.lab header{position:absolute;left:0;right:0;top:0;z-index:5;border-bottom-color:#f2f1eb2e}
+.lab .top{position:relative;min-height:min(760px,92vh);display:flex;align-items:center;padding:120px 0 72px;background:linear-gradient(90deg,#26332dF0 0%,#26332dB8 34%,#26332d00 66%),linear-gradient(#26332dB0,#26332d00 22%),linear-gradient(#33403a00 72%,#33403a),url(img/laboratorio.jpg) 62% 30%/cover}
+.lab .top .wrap{width:100%}.lab .top .meta{display:none}
+.lab .top h1{grid-column:1/7;grid-row:auto;font-size:clamp(38px,4.7vw,62px)}.lab .top .side{grid-column:1/6;grid-row:auto;margin-top:22px;font-size:18px}.lab .top .go{grid-column:1/9;grid-row:auto;margin-top:34px}.lab .top .proof{grid-column:1/9;grid-row:auto}
+@media(max-width:860px){.lab .top{align-items:flex-start;min-height:930px;padding:150px 0 40px;background:linear-gradient(#26332d 0%,#26332d 60%,#26332d00 69%),linear-gradient(#33403a00 88%,#33403a),url(img/laboratorio-movil.jpg) 50% 100%/100% auto no-repeat,#26332d}.lab .top h1,.lab .top .side,.lab .top .go{grid-column:1/-1}}
+
+/* mi foto, justo debajo de la portada */
+.yo{padding:72px 0;border-bottom:1px solid var(--rule)}
+.yo .photo{grid-column:1/5;grid-row:auto}
+.yo .yt{grid-column:6/13;align-self:center}
+.yo h2{font-weight:500;font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.03em;margin-bottom:34px}
+.yo .facts2{margin-top:0}
+.yo .morel{margin-top:22px}
+@media(max-width:860px){.yo{padding:48px 0}.yo .photo{max-width:none;margin:0 0 30px}.yo .photo,.yo .yt{grid-column:1/-1}}
