@@ -1,0 +1,49 @@
+name: Publicar entradas programadas
+on:
+  schedule:
+    # Varios intentos: 12:07-13:07 en Madrid, en horario de invierno y de verano
+    - cron: "7,27,47 10,11 * * *"
+    - cron: "7 12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/**"]
+permissions:
+  contents: write
+  pages: write
+concurrency: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Publicar lo que toque
+        run: |
+          python3 .github/publicar.py | tee /tmp/urls
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "JuanluLab"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Publicar entrada programada"
+            git push origin HEAD:main
+            echo nuevo=1 >> "$GITHUB_ENV"
+          fi
+      - name: Pedir a GitHub que actualice la web
+        if: env.nuevo == '1' || github.event_name != 'schedule'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Comprobar que la entrada se ve
+        if: env.nuevo == '1'
+        run: |
+          for u in $(cat /tmp/urls); do
+            for i in $(seq 1 40); do
+              curl -sfo /dev/null "$u" && echo "Visible: $u" && break
+              [ "$i" = 40 ] && echo "No se ve: $u" && exit 1
+              sleep 15
+            done
+          done
