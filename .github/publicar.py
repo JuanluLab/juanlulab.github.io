@@ -67,6 +67,8 @@ def publica(e):
     cambia("index.html", lista[0], '<ul class="list"><li>' + fila("blog/") + "".join(filas[:-1]) + "</ul>")
     n = int(re.search(r"Ver las (\d+) entradas", h)[1])
     cambia("index.html", f"Ver las {n} entradas", f"Ver las {n+1} entradas")
+    x = Path("index.html").read_text(encoding="utf-8")
+    Path("index.html").write_text(re.sub(rf"Desde 2016 · {n} entradas", f"Desde 2016 · {n+1} entradas", x), encoding="utf-8")
     tar, res = escape(e["tarjeta"]), escape(e["resumen"])
     corto = res.split(". ")[0] + ". " + res.split(". ")[1].rstrip(".") + "."
     arts = re.search(r'<div class="tool3">\s*(.*?)</div><p class="morel">', h, flags=re.S)[1]
@@ -74,7 +76,7 @@ def publica(e):
     normales = [p for p in piezas if 'class="next"' not in p]
     aviso = [p for p in piezas if 'class="next"' in p]
     nuevo = f'<article><a class="timg2" href="blog/{slug}/#descarga" tabindex="-1" aria-hidden="true"><img src="{portada}" alt="" loading="lazy"></a><div class="tb2"><span class="free">Gratis · Excel</span><h3><a class="ul" href="blog/{slug}/">{tar}</a></h3><p>{corto}</p></div></article>'
-    cambia("index.html", arts, "".join(([nuevo] + normales)[:2] + aviso))
+    cambia("index.html", arts, "".join(([nuevo] + normales)[:1] + aviso))
     # Herramientas
     cambia("herramientas/index.html", '<div class="tcards">', f'<div class="tcards"><article class="tcard"><a class="timg" href="../blog/{slug}/" tabindex="-1" aria-hidden="true"><img src="../{portada}" alt="" loading="lazy"></a><div class="tb"><span class="free">Gratis · Excel</span><h2><a class="ul" href="../blog/{slug}/">{tar}</a></h2><p>{res}</p><div class="tact"><a class="dl" href="../blog/{slug}/#descarga">Descargar</a><a class="ul" href="../blog/{slug}/">Cómo se usa →</a></div></div></article>')
     # «en cuanto salga la primera» deja de ser cierto con la primera herramienta
