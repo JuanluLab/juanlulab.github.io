@@ -1,5 +1,7 @@
 # Posts de los regalos 2 a 12 (sin publicar)
 
+> **Desde el 27-12-2026 los regalos 1, 2 y 3 se publican solos** (8-2, 29-3 y 17-5 de 2027 a las 12:00) con `.github/publicar.py` y `.github/entradas.json` de `main`. No hay que publicarlos a mano; solo comprobar que se ven. Para automatizar otro, añadirlo a `entradas.json`. Las automatizaciones 1, 2 y 3 de MailerLite ya están encendidas. Láminas de Instagram en `instagram/`.
+
 Para publicar el regalo N desde `main`:
 1. `git checkout borradores-regalos -- blog/<slug> assets/posts/regalo-NN-*`
 2. Añadir la tarjeta en blog/index.html, la entrada en feed.xml y la URL en sitemap.xml.
